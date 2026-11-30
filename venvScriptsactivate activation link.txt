@@ -38,3 +38,19 @@ Why?
 Never upload passwords, API keys or private tokens to GitHub. 
 GitHub Docs
 
+PART 6 – How to upload future code changes
+Every time you add new features or modify your Python code, you don't need to create another repository.
+
+Just follow these four commands:
+git add .
+
+
+git commit -m "Added flight search feature"
+
+
+git push
+
+
+That's it!
+
+Your GitHub repository will be updated.
