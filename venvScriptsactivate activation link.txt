@@ -54,3 +54,12 @@ git push
 That's it!
 
 Your GitHub repository will be updated.
+
+
+
+
+xxxx-----xxxx
+git add .
+git commit -m "Updated travel tools"
+git push       
+to make changes in git
