@@ -1,0 +1,40 @@
+venv\Scripts\activate activation link everytime whenevvr you open vs code type this comma nd in terminal code 
+TripPilotAI/
+│
+├── venv/
+│
+├── server.py
+├── data.py
+├── database.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── tools/
+│   ├── flights.py
+│   ├── hotels.py
+│   ├── activities.py
+│   ├── trips.py
+│   └── bookings.py
+│
+└── database/
+Open .gitignore and paste:
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.vscode/
+
+
+This tells Git to ignore these files and folders.
+
+Why?
+- venv/ – unnecessary installed libraries.
+- __pycache__/ – temporary Python files.
+- .env – private API keys and secrets.
+- *.db – local database files, which may contain test data.
+- .vscode/ – your personal editor settings.
+Never upload passwords, API keys or private tokens to GitHub. 
+GitHub Docs
+
