@@ -66,7 +66,7 @@ def get_trip_summary(trip_id: int):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
-    app = mcp.streamable_http_app(app = mcp.streamable_http_app(
+    app = mcp.streamable_http_app(
     transport_security=TransportSecuritySettings(
         allowed_hosts=[
             "trippilotai-zf6d.onrender.com",
@@ -78,5 +78,5 @@ if __name__ == "__main__":
             "http://127.0.0.1:6274"
         ]
     )
-))
+)
     uvicorn.run(app, host="0.0.0.0", port=port)
