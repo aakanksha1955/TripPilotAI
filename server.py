@@ -1,4 +1,5 @@
-
+import os
+import uvicorn
 from mcp.server.fastmcp import FastMCP
 
 from tools.flights import search_flights as flights_data
@@ -63,4 +64,6 @@ def get_trip_summary(trip_id: int):
 
 
 if __name__ == "__main__":
-    mcp.run(mcp.run(transport="streamable-http"))
+    port = int(os.environ.get("PORT", 8000))
+    app = mcp.streamable_http_app()
+    uvicorn.run(app, host="0.0.0.0", port=port)
