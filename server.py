@@ -1,7 +1,11 @@
+
 import os
 import uvicorn
-from mcp.server.transport_security import TransportSecuritySettings
+
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
+
+from database import create_tables
 
 from tools.flights import search_flights as flights_data
 from tools.hotels import search_stays as stays_data
@@ -13,7 +17,25 @@ from tools.bookings import change_booking as change_booking_data
 from tools.bookings import cancel_booking as cancel_booking_data
 
 
-mcp = FastMCP("TripPilot AI")
+# Create database tables automatically when the server starts
+create_tables()
+
+
+# Configure MCP server security
+mcp = FastMCP(
+    "TripPilot AI",
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "trippilotai-zf6d.onrender.com",
+            "trippilotai-zf6d.onrender.com:*"
+        ],
+        allowed_origins=[
+            "https://trippilotai-zf6d.onrender.com",
+            "http://localhost:6274",
+            "http://127.0.0.1:6274"
+        ]
+    )
+)
 
 
 @mcp.tool()
@@ -66,17 +88,11 @@ def get_trip_summary(trip_id: int):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
-    app = mcp.streamable_http_app(
-    transport_security=TransportSecuritySettings(
-        allowed_hosts=[
-            "trippilotai-zf6d.onrender.com",
-            "trippilotai-zf6d.onrender.com:*"
-        ],
-        allowed_origins=[
-            "https://trippilotai-zf6d.onrender.com",
-            "http://localhost:6274",
-            "http://127.0.0.1:6274"
-        ]
+
+    app = mcp.streamable_http_app()
+
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=port
     )
-)
-    uvicorn.run(app, host="0.0.0.0", port=port)
