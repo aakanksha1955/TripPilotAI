@@ -24,6 +24,7 @@ create_tables()
 # Configure MCP server security
 mcp = FastMCP(
     "TripPilot AI",
+    stateless_http=True,
     transport_security=TransportSecuritySettings(
         allowed_hosts=[
             "trippilotai-zf6d.onrender.com",
