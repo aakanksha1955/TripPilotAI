@@ -1,7 +1,10 @@
 
+import os
 import sqlite3
 
 def get_connection():
+    os.makedirs("database", exist_ok=True)
+
     connection = sqlite3.connect("database/trippilot.db")
     connection.row_factory = sqlite3.Row
     return connection
