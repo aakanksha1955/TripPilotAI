@@ -1,5 +1,6 @@
 import os
 import uvicorn
+from mcp.server.transport_security import TransportSecuritySettings
 from mcp.server.fastmcp import FastMCP
 
 from tools.flights import search_flights as flights_data
@@ -65,5 +66,17 @@ def get_trip_summary(trip_id: int):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
-    app = mcp.streamable_http_app()
+    app = mcp.streamable_http_app(app = mcp.streamable_http_app(
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "trippilotai-zf6d.onrender.com",
+            "trippilotai-zf6d.onrender.com:*"
+        ],
+        allowed_origins=[
+            "https://trippilotai-zf6d.onrender.com",
+            "http://localhost:6274",
+            "http://127.0.0.1:6274"
+        ]
+    )
+))
     uvicorn.run(app, host="0.0.0.0", port=port)
