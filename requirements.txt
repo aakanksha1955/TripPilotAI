@@ -1,2 +1,4 @@
 mcp[cli]<2
 uvicorn
+openai
+python-dotenv
